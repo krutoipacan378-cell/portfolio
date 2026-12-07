@@ -1,0 +1,1 @@
+import{r as e}from"./tex-DqeRz0T5.js";function t(t,n=1){if(t===0)return`0`;let r=e(t,n),i=t/r,a=n/r;a<0&&(i=-i,a=-a);let o=i<0?`-`:``,s=Math.abs(i),c=`${s===1?``:s}\\pi`;return a===1?`${o}${c}`:`${o}\\dfrac{${c}}{${a}}`}export{t};

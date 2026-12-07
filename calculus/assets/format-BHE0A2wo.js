@@ -1,0 +1,1 @@
+function e(e,t=4){if(!Number.isFinite(e))return`—`;let n=Number(e.toFixed(t));return Object.is(n,-0)||n===0?0 .toFixed(t):n.toFixed(t).replace(`-`,`−`)}function t(e,t=4){if(!Number.isFinite(e))return`\\text{—}`;let n=Number(e.toFixed(t));return n===0?0 .toFixed(t):n.toFixed(t)}export{t as n,e as t};

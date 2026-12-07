@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Георгий — веб-разработка, Анталья</title>
+<meta name="description" content="Портфолио: сайты для бизнеса, веб-приложения, 3D и интерактивные инструменты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0c0e;--panel:#141417;--line:#26262b;--ink:#f2efe8;--mute:#9a978f;
+  --acc:#ff5b2e;--acc2:#e8ff59;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(12,12,14,.78);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:700 15px Unbounded,sans-serif;letter-spacing:.02em}
+.logo span{color:var(--acc)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mute);font:500 13px JetBrains Mono,monospace;padding:6px 12px;cursor:pointer}
+.lang button.on{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{padding:88px 0 56px}
+.tag{display:inline-flex;gap:8px;align-items:center;font:500 13px JetBrains Mono,monospace;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 12px var(--acc2)}
+h1{font:700 clamp(38px,6.4vw,84px)/1.02 Unbounded,sans-serif;letter-spacing:-.02em;margin:26px 0 22px;max-width:14ch}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:58ch}
+.stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.stat b{display:block;font:700 30px Unbounded,sans-serif}
+.stat span{font-size:14px;color:var(--mute)}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 28px}
+.filters button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font:500 14px Manrope,sans-serif;cursor:pointer;transition:.2s}
+.filters button:hover{border-color:var(--mute)}
+.filters button.on{background:var(--acc);border-color:var(--acc);color:#120700}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;padding-bottom:40px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:#3a3a42}
+.card.hide{display:none}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#1b1b20;border-bottom:1px solid var(--line)}
+.shot .chrome{position:absolute;inset:0 0 auto 0;height:28px;background:#1f1f25;display:flex;align-items:center;gap:6px;padding:0 12px;z-index:2;border-bottom:1px solid var(--line)}
+.shot .chrome i{width:9px;height:9px;border-radius:50%;background:#3a3a42}
+.shot .chrome small{margin-left:10px;font:12px JetBrains Mono,monospace;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot .frame{position:absolute;top:28px;left:0;width:1280px;height:800px;transform-origin:0 0;border:0;pointer-events:none;background:#fff}
+.shot a.cover{position:absolute;inset:0;z-index:3}
+.shot .ph{position:absolute;inset:28px 0 0 0;display:grid;place-items:center}
+.body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.kind{font:500 12px JetBrains Mono,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--acc)}
+.card h3{font:700 22px Unbounded,sans-serif;letter-spacing:-.01em}
+.card p{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chips span{font:12px JetBrains Mono,monospace;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:#c9c6bd}
+.go{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin-top:6px;align-self:flex-start;border-bottom:2px solid var(--acc);padding-bottom:2px}
+.go:hover{color:var(--acc)}
+
+/* chess placeholder */
+.board{width:62%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);transform:perspective(700px) rotateX(48deg) rotateZ(-30deg);box-shadow:0 40px 60px rgba(0,0,0,.6)}
+.board i{background:#e9e2cf}.board i.d{background:#5a3f2b}
+.board i.q{background:var(--acc2);box-shadow:inset 0 0 0 3px #1b1b20}
+.board i.c{background:var(--acc)}
+.chessbg{background:radial-gradient(circle at 50% 30%,#2b2340,#0f0e14 70%)}
+
+/* services */
+.sect{padding:72px 0;border-top:1px solid var(--line)}
+.sect h2{font:700 clamp(28px,3.6vw,44px)/1.1 Unbounded,sans-serif;margin-bottom:28px;letter-spacing:-.01em}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:860px){.svc{grid-template-columns:1fr}}
+.svc div{border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.svc b{display:block;font:700 17px Unbounded,sans-serif;margin-bottom:8px}
+.svc p{color:var(--mute);font-size:15px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:40px;border-radius:24px;background:var(--acc);color:#140800}
+.cta h2{margin:0;color:#140800}
+.cta p{font-size:17px;max-width:46ch}
+footer{padding:28px 0 48px;color:var(--mute);font-size:13px;font-family:JetBrains Mono,monospace}
+[data-en]{}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="logo">Georgy<span>.</span>dev</div>
+    <div class="lang"><button data-l="ru" class="on">RU</button><button data-l="en">EN</button><button data-l="tr">TR</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="tag"><span class="dot"></span><span data-t="status">Беру новые проекты · Анталья</span></div>
+    <h1 data-t="h1">Сайты и веб-приложения, которые <em>работают</em></h1>
+    <p class="lead" data-t="lead">Делаю сайты для бизнеса, веб-приложения с AI и сложные интерактивные инструменты: от лендинга салона до аналитики рынков и 3D-игры. Все проекты ниже живые, их можно открыть и потыкать.</p>
+    <div class="stats">
+      <div class="stat"><b>7</b><span data-t="s1">живых проектов</span></div>
+      <div class="stat"><b>2</b><span data-t="s2">сайта для бизнесов Антальи</span></div>
+      <div class="stat"><b>100%</b><span data-t="s3">адаптив под телефон</span></div>
+    </div>
+  </section>
+
+  <div class="filters">
+    <button class="on" data-f="all" data-t="fAll">Все</button>
+    <button data-f="biz" data-t="fBiz">Сайты для бизнеса</button>
+    <button data-f="app" data-t="fApp">Веб-приложения</button>
+    <button data-f="fun" data-t="fFun">3D и игры</button>
+  </div>
+
+  <section class="grid" id="work"></section>
+
+  <section class="sect">
+    <h2 data-t="svcH">Что могу сделать для вас</h2>
+    <div class="svc">
+      <div><b data-t="v1h">Сайт для бизнеса</b><p data-t="v1p">Лендинг или многостраничник: услуги и цены, галерея работ, отзывы Google, запись через WhatsApp/Instagram, карта, несколько языков.</p></div>
+      <div><b data-t="v2h">Веб-приложение</b><p data-t="v2p">Личный кабинет, дашборд, калькулятор, внутренний инструмент для команды. С AI, если он реально нужен.</p></div>
+      <div><b data-t="v3h">Запуск и поддержка</b><p data-t="v3p">Домен, хостинг, аналитика посещений, SEO-основа, правки после запуска.</p></div>
+    </div>
+  </section>
+
+  <section class="sect">
+    <div class="cta">
+      <div>
+        <h2 data-t="ctaH">Обсудим ваш проект?</h2>
+        <p data-t="ctaP">Расскажите, чем занимается ваш бизнес, а я покажу, как может выглядеть сайт.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">© 2026 Georgy · Antalya</footer>
+
+<script>
+const P = [
+  {id:'crown', cat:'biz', url:'https://crown-beauty.vercel.app/', host:'crown-beauty.vercel.app',
+   name:'Crown Beauty Salon', stack:['React','Tailwind','Vercel Analytics','SEO'],
+   kind:{ru:'Сайт для бизнеса',en:'Business website',tr:'İşletme sitesi'},
+   d:{ru:'Сайт салона красоты в Анталье: услуги и цены, галерея работ с фильтром по категориям, статус «открыто / закрыто» в реальном времени, отзывы Google и Instagram. Полностью адаптивный.',
+      en:'Beauty salon website in Antalya: services and prices, filterable work gallery, live open/closed status, Google reviews and Instagram. Fully responsive.',
+      tr:'Antalya\'da bir güzellik salonu sitesi: hizmetler ve fiyatlar, kategorili galeri, anlık açık/kapalı durumu, Google yorumları ve Instagram. Tamamen mobil uyumlu.'}},
+  {id:'barber', cat:'biz', url:'https://barber-fuad.vercel.app/', host:'barber-fuad.vercel.app',
+   name:'Barber Fuad', stack:['React','Vite','Vercel'],
+   kind:{ru:'Сайт для бизнеса',en:'Business website',tr:'İşletme sitesi'},
+   d:{ru:'Сайт барбершопа в районе Лиман (Анталья) на турецком: услуги, рейтинг и отзывы Google, контакты и соцсети, удобная мобильная версия.',
+      en:'Turkish-language website for a barbershop in Liman, Antalya: services, Google rating and reviews, contacts and socials, clean mobile layout.',
+      tr:'Antalya Liman\'daki bir berber için Türkçe site: hizmetler, Google puanı ve yorumları, iletişim ve sosyal medya, rahat mobil görünüm.'}},
+  {id:'mml', cat:'app', url:'https://krutoipacan378-cell.github.io/math-models-lab/', host:'math-models-lab',
+   name:'Math Models Lab', stack:['React','TypeScript','Three.js','Recharts','GitHub Actions'],
+   kind:{ru:'Аналитика и данные',en:'Analytics & data',tr:'Analitik ve veri'},
+   d:{ru:'Лаборатория математических моделей: симуляции Монте-Карло, анализ акций и криптовалют на реальных рыночных данных (автообновление каждый день), лента новостей с нейросетевым анализом тональности, 3D-визуализации.',
+      en:'Math models lab: Monte Carlo simulations, stock and crypto analysis on real market data (auto-updated daily), news feed with neural sentiment analysis, 3D visualisations.',
+      tr:'Matematiksel modeller laboratuvarı: Monte Carlo simülasyonları, gerçek piyasa verisiyle hisse ve kripto analizi (her gün otomatik güncellenir), yapay zekâ ile duygu analizli haber akışı, 3D görselleştirmeler.'}},
+  {id:'calc', cat:'app', url:'calculus/', host:'calculus',
+   name:'Calculus', stack:['React','TypeScript','MDX','KaTeX','Three.js'],
+   kind:{ru:'Образовательная платформа',en:'Learning platform',tr:'Eğitim platformu'},
+   d:{ru:'Интерактивный учебник по Calculus 1–2 и основам матанализа: уроки с формулами, 2D/3D-графики, генератор задач с автоматической проверкой ответов, поиск и справочник.',
+      en:'Interactive Calculus 1–2 and real analysis course: lessons with formulas, 2D/3D graphs, a problem generator with automatic answer checking, search and reference.',
+      tr:'Calculus 1–2 ve analiz temelleri için etkileşimli ders platformu: formüllü dersler, 2D/3D grafikler, otomatik cevap kontrollü soru üreteci, arama ve başvuru bölümü.'}},
+  {id:'jarvis', cat:'app', url:'https://jarvis-app-lemon.vercel.app/', host:'jarvis-app-lemon.vercel.app',
+   name:'Jarvis', stack:['Next.js','TypeScript','Zustand','shadcn/ui','LLM API'],
+   kind:{ru:'AI-приложение',en:'AI app',tr:'Yapay zekâ uygulaması'},
+   d:{ru:'Персональный AI-планер в виде дашборда: задачи, привычки, распорядок, финансы, заметки и встроенный AI-ассистент на Llama 3.3 70B.',
+      en:'Personal AI planner dashboard: tasks, habits, routines, finances, notes and a built-in AI assistant powered by Llama 3.3 70B.',
+      tr:'Kişisel yapay zekâ planlayıcı paneli: görevler, alışkanlıklar, rutinler, finans, notlar ve Llama 3.3 70B tabanlı asistan.'}},
+  {id:'cam', cat:'app', url:'https://kamera-perevodchik.vercel.app/', host:'kamera-perevodchik.vercel.app',
+   name:'Камера-переводчик', stack:['React','Tesseract.js (OCR)','Web Speech API'],
+   kind:{ru:'Инструмент',en:'Tool',tr:'Araç'},
+   d:{ru:'Наводишь камеру телефона на вывеску или меню: текст распознаётся прямо в браузере, переводится с турецкого или английского и озвучивается. Есть голосовые команды.',
+      en:'Point your phone camera at a sign or menu: text is recognised right in the browser, translated from Turkish or English and read aloud. Voice commands included.',
+      tr:'Telefon kamerasını bir tabelaya ya da menüye tutun: metin tarayıcıda tanınır, Türkçe veya İngilizceden çevrilir ve sesli okunur. Sesli komutlar da var.'}},
+  {id:'chess', cat:'fun', url:'chaos-chess/', host:'chaos-chess', ph:true,
+   name:'Chaos Chess', stack:['React Three Fiber','Three.js','Web Workers','Zustand'],
+   kind:{ru:'3D-игра',en:'3D game',tr:'3D oyun'},
+   d:{ru:'3D-шахматы против ИИ на парящей скале: каждые 3 хода игроки выбирают «лаки-блок», который меняет правила (31 эффект). ИИ трёх уровней в Web Worker, анимированные кат-сцены взятий.',
+      en:'3D chess against AI on a floating rock: every 3 moves players pick a lucky block that changes the rules (31 effects). Three AI levels in a Web Worker, animated capture cutscenes.',
+      tr:'Havada süzülen bir kayada yapay zekâya karşı 3D satranç: her 3 hamlede oyuncular kuralları değiştiren bir şans bloğu seçer (31 efekt). Web Worker\'da 3 seviyeli yapay zekâ, animasyonlu ara sahneler.'}},
+];
+
+const T = {
+  status:{ru:'Беру новые проекты · Анталья',en:'Open for new projects · Antalya',tr:'Yeni projelere açığım · Antalya'},
+  h1:{ru:'Сайты и веб-приложения, которые <em>работают</em>',en:'Websites and web apps that <em>actually work</em>',tr:'Gerçekten <em>çalışan</em> siteler ve web uygulamaları'},
+  lead:{ru:'Делаю сайты для бизнеса, веб-приложения с AI и сложные интерактивные инструменты: от лендинга салона до аналитики рынков и 3D-игры. Все проекты ниже живые, их можно открыть и потыкать.',
+        en:'I build business websites, AI-powered web apps and complex interactive tools, from a salon landing page to market analytics and a 3D game. Every project below is live: open it and try it.',
+        tr:'İşletme siteleri, yapay zekâlı web uygulamaları ve karmaşık etkileşimli araçlar yapıyorum: bir salonun sitesinden piyasa analitiğine ve 3D oyuna kadar. Aşağıdaki tüm projeler canlı, açıp deneyebilirsiniz.'},
+  s1:{ru:'живых проектов',en:'live projects',tr:'canlı proje'},
+  s2:{ru:'сайта для бизнесов Антальи',en:'sites for Antalya businesses',tr:'Antalya işletmeleri için site'},
+  s3:{ru:'адаптив под телефон',en:'mobile-friendly',tr:'mobil uyumlu'},
+  fAll:{ru:'Все',en:'All',tr:'Tümü'},
+  fBiz:{ru:'Сайты для бизнеса',en:'Business sites',tr:'İşletme siteleri'},
+  fApp:{ru:'Веб-приложения',en:'Web apps',tr:'Web uygulamaları'},
+  fFun:{ru:'3D и игры',en:'3D & games',tr:'3D ve oyunlar'},
+  open:{ru:'Открыть проект',en:'Open project',tr:'Projeyi aç'},
+  svcH:{ru:'Что могу сделать для вас',en:'What I can build for you',tr:'Sizin için neler yapabilirim'},
+  v1h:{ru:'Сайт для бизнеса',en:'Business website',tr:'İşletme sitesi'},
+  v1p:{ru:'Лендинг или многостраничник: услуги и цены, галерея работ, отзывы Google, запись через WhatsApp/Instagram, карта, несколько языков.',
+       en:'Landing page or multi-page site: services and prices, work gallery, Google reviews, booking via WhatsApp/Instagram, map, multiple languages.',
+       tr:'Tek sayfa ya da çok sayfalı site: hizmetler ve fiyatlar, galeri, Google yorumları, WhatsApp/Instagram ile randevu, harita, birden fazla dil.'},
+  v2h:{ru:'Веб-приложение',en:'Web app',tr:'Web uygulaması'},
+  v2p:{ru:'Личный кабинет, дашборд, калькулятор, внутренний инструмент для команды. С AI, если он реально нужен.',
+       en:'Client portal, dashboard, calculator or an internal team tool. With AI where it genuinely helps.',
+       tr:'Müşteri paneli, gösterge paneli, hesaplayıcı ya da ekip için iç araç. Gerçekten işe yarıyorsa yapay zekâ ile.'},
+  v3h:{ru:'Запуск и поддержка',en:'Launch & support',tr:'Yayın ve destek'},
+  v3p:{ru:'Домен, хостинг, аналитика посещений, SEO-основа, правки после запуска.',
+       en:'Domain, hosting, visitor analytics, SEO basics and edits after launch.',
+       tr:'Alan adı, barındırma, ziyaretçi analitiği, temel SEO ve yayından sonra düzenlemeler.'},
+  ctaH:{ru:'Обсудим ваш проект?',en:'Let\'s talk about your project',tr:'Projenizi konuşalım mı?'},
+  ctaP:{ru:'Расскажите, чем занимается ваш бизнес, а я покажу, как может выглядеть сайт.',
+        en:'Tell me what your business does and I\'ll show you what your site could look like.',
+        tr:'İşletmenizin ne yaptığını anlatın, sitenizin nasıl görünebileceğini göstereyim.'},
+};
+
+let lang = 'ru';
+try { lang = localStorage.getItem('pf-lang') || (navigator.language||'ru').slice(0,2); } catch(e) {}
+if (!['ru','en','tr'].includes(lang)) lang = 'en';
+
+const grid = document.getElementById('work');
+function boardHTML(){
+  let s='';
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+    let cls=(r+c)%2?'d':'';
+    if(r===3&&c===4)cls='q'; if(r===5&&c===2)cls='c';
+    s+=`<i class="${cls}"></i>`;
+  }
+  return `<div class="ph chessbg"><div class="board">${s}</div></div>`;
+}
+function render(){
+  grid.innerHTML = P.map(p=>`
+    <article class="card" data-cat="${p.cat}">
+      <div class="shot">
+        <div class="chrome"><i></i><i></i><i></i><small>${p.host}</small></div>
+        ${p.ph ? boardHTML() : `<iframe class="frame" loading="lazy" tabindex="-1" title="${p.name}" data-src="${p.url}"></iframe>`}
+        <a class="cover" href="${p.url}" target="_blank" rel="noopener" aria-label="${p.name}"></a>
+      </div>
+      <div class="body">
+        <div class="kind">${p.kind[lang]}</div>
+        <h3>${p.name}</h3>
+        <p>${p.d[lang]}</p>
+        <div class="chips">${p.stack.map(s=>`<span>${s}</span>`).join('')}</div>
+        <a class="go" href="${p.url}" target="_blank" rel="noopener">${T.open[lang]} ↗</a>
+      </div>
+    </article>`).join('');
+  fit(); lazy(); applyFilter();
+}
+function fit(){
+  document.querySelectorAll('.frame').forEach(f=>{
+    const w=f.parentElement.clientWidth; f.style.transform=`scale(${w/1280})`;
+  });
+}
+function lazy(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){const f=e.target; if(!f.src) f.src=f.dataset.src; io.unobserve(f);}
+  }),{rootMargin:'300px'});
+  document.querySelectorAll('.frame').forEach(f=>io.observe(f));
+}
+function setLang(l){
+  lang=l; try{localStorage.setItem('pf-lang',l)}catch(e){}
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-t]').forEach(el=>{const v=T[el.dataset.t]; if(v) el.innerHTML=v[l];});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  P.find(p=>p.id==='cam').name = l==='ru' ? 'Камера-переводчик' : (l==='tr' ? 'Kamera Çevirmen' : 'Camera Translator');
+  render();
+}
+let filter='all';
+function applyFilter(){
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',filter!=='all'&&c.dataset.cat!==filter));
+  fit();
+}
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+  filter=b.dataset.f;
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
+  applyFilter();
+});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+addEventListener('resize',fit);
+setLang(lang);
+</script>
+</body>
+</html>

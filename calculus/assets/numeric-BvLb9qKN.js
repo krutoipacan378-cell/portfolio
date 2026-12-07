@@ -1,0 +1,1 @@
+function e(e,t,n,r=400){r%2&&r++;let i=(n-t)/r,a=e(t)+e(n);for(let n=1;n<r;n++)a+=e(t+n*i)*(n%2?4:2);return a*i/3}function t(e,t,n,r){let i=(n-t)/r,a=0;for(let n=0;n<r;n++)a+=e(t+(n+.5)*i);return a*i}export{e as n,t};
