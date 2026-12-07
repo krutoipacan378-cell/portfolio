@@ -1,0 +1,12 @@
+ПРИМЕРЫ РАБОТ (одна ссылка для клиента)
+https://krutoipacan378-cell.github.io/portfolio/
+
+Сайты для бизнеса
+- Crown Beauty Salon: https://crown-beauty.vercel.app/
+- Barber Fuad: https://barber-fuad.vercel.app/
+
+Веб-приложения
+- Math Models Lab: https://krutoipacan378-cell.github.io/math-models-lab/
+- Calculus: https://krutoipacan378-cell.github.io/portfolio/calculus/
+- Jarvis: https://jarvis-app-lemon.vercel.app/
+- Камера-переводчик: https://kamera-perevodchik.vercel.app/

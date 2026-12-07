@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Георгий — веб-разработка, Анталья</title>
-<meta name="description" content="Портфолио: сайты для бизнеса, веб-приложения, 3D и интерактивные инструменты.">
+<title>Примеры работ</title>
+<meta name="description" content="Примеры работ: сайты для бизнеса и веб-приложения.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -30,10 +30,10 @@ a{color:inherit;text-decoration:none}
 .lang button.on{background:var(--ink);color:var(--bg)}
 
 /* hero */
-.hero{padding:88px 0 56px}
+.hero{padding:64px 0 40px}
 .tag{display:inline-flex;gap:8px;align-items:center;font:500 13px JetBrains Mono,monospace;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 12px var(--acc2)}
-h1{font:700 clamp(38px,6.4vw,84px)/1.02 Unbounded,sans-serif;letter-spacing:-.02em;margin:26px 0 22px;max-width:14ch}
+h1{font:700 clamp(38px,6.4vw,84px)/1.02 Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 22px;max-width:14ch}
 h1 em{font-style:normal;color:var(--acc)}
 .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:58ch}
 .stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
@@ -68,24 +68,7 @@ h1 em{font-style:normal;color:var(--acc)}
 .go{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin-top:6px;align-self:flex-start;border-bottom:2px solid var(--acc);padding-bottom:2px}
 .go:hover{color:var(--acc)}
 
-/* chess placeholder */
-.board{width:62%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);transform:perspective(700px) rotateX(48deg) rotateZ(-30deg);box-shadow:0 40px 60px rgba(0,0,0,.6)}
-.board i{background:#e9e2cf}.board i.d{background:#5a3f2b}
-.board i.q{background:var(--acc2);box-shadow:inset 0 0 0 3px #1b1b20}
-.board i.c{background:var(--acc)}
-.chessbg{background:radial-gradient(circle at 50% 30%,#2b2340,#0f0e14 70%)}
 
-/* services */
-.sect{padding:72px 0;border-top:1px solid var(--line)}
-.sect h2{font:700 clamp(28px,3.6vw,44px)/1.1 Unbounded,sans-serif;margin-bottom:28px;letter-spacing:-.01em}
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media (max-width:860px){.svc{grid-template-columns:1fr}}
-.svc div{border:1px solid var(--line);border-radius:var(--r);padding:22px}
-.svc b{display:block;font:700 17px Unbounded,sans-serif;margin-bottom:8px}
-.svc p{color:var(--mute);font-size:15px}
-.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:40px;border-radius:24px;background:var(--acc);color:#140800}
-.cta h2{margin:0;color:#140800}
-.cta p{font-size:17px;max-width:46ch}
 footer{padding:28px 0 48px;color:var(--mute);font-size:13px;font-family:JetBrains Mono,monospace}
 [data-en]{}
 </style>
@@ -94,18 +77,17 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;font-family:JetBrain
 
 <header class="bar">
   <div class="wrap">
-    <div class="logo">Georgy<span>.</span>dev</div>
+    <div class="logo" data-t="logo">Примеры работ</div>
     <div class="lang"><button data-l="ru" class="on">RU</button><button data-l="en">EN</button><button data-l="tr">TR</button></div>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" style="padding-bottom:48px">
   <section class="hero">
-    <div class="tag"><span class="dot"></span><span data-t="status">Беру новые проекты · Анталья</span></div>
-    <h1 data-t="h1">Сайты и веб-приложения, которые <em>работают</em></h1>
-    <p class="lead" data-t="lead">Делаю сайты для бизнеса, веб-приложения с AI и сложные интерактивные инструменты: от лендинга салона до аналитики рынков и 3D-игры. Все проекты ниже живые, их можно открыть и потыкать.</p>
+    <h1 data-t="h1">Примеры <em>работ</em></h1>
+    <p class="lead" data-t="lead">Сайты для бизнеса и веб-приложения. Все проекты живые: их можно открыть и посмотреть.</p>
     <div class="stats">
-      <div class="stat"><b>7</b><span data-t="s1">живых проектов</span></div>
+      <div class="stat"><b>6</b><span data-t="s1">живых проектов</span></div>
       <div class="stat"><b>2</b><span data-t="s2">сайта для бизнесов Антальи</span></div>
       <div class="stat"><b>100%</b><span data-t="s3">адаптив под телефон</span></div>
     </div>
@@ -115,31 +97,12 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;font-family:JetBrain
     <button class="on" data-f="all" data-t="fAll">Все</button>
     <button data-f="biz" data-t="fBiz">Сайты для бизнеса</button>
     <button data-f="app" data-t="fApp">Веб-приложения</button>
-    <button data-f="fun" data-t="fFun">3D и игры</button>
   </div>
 
   <section class="grid" id="work"></section>
 
-  <section class="sect">
-    <h2 data-t="svcH">Что могу сделать для вас</h2>
-    <div class="svc">
-      <div><b data-t="v1h">Сайт для бизнеса</b><p data-t="v1p">Лендинг или многостраничник: услуги и цены, галерея работ, отзывы Google, запись через WhatsApp/Instagram, карта, несколько языков.</p></div>
-      <div><b data-t="v2h">Веб-приложение</b><p data-t="v2p">Личный кабинет, дашборд, калькулятор, внутренний инструмент для команды. С AI, если он реально нужен.</p></div>
-      <div><b data-t="v3h">Запуск и поддержка</b><p data-t="v3p">Домен, хостинг, аналитика посещений, SEO-основа, правки после запуска.</p></div>
-    </div>
-  </section>
-
-  <section class="sect">
-    <div class="cta">
-      <div>
-        <h2 data-t="ctaH">Обсудим ваш проект?</h2>
-        <p data-t="ctaP">Расскажите, чем занимается ваш бизнес, а я покажу, как может выглядеть сайт.</p>
-      </div>
-    </div>
-  </section>
 </main>
 
-<footer class="wrap">© 2026 Georgy · Antalya</footer>
 
 <script>
 const P = [
@@ -179,45 +142,19 @@ const P = [
    d:{ru:'Наводишь камеру телефона на вывеску или меню: текст распознаётся прямо в браузере, переводится с турецкого или английского и озвучивается. Есть голосовые команды.',
       en:'Point your phone camera at a sign or menu: text is recognised right in the browser, translated from Turkish or English and read aloud. Voice commands included.',
       tr:'Telefon kamerasını bir tabelaya ya da menüye tutun: metin tarayıcıda tanınır, Türkçe veya İngilizceden çevrilir ve sesli okunur. Sesli komutlar da var.'}},
-  {id:'chess', cat:'fun', url:'chaos-chess/', host:'chaos-chess', ph:true,
-   name:'Chaos Chess', stack:['React Three Fiber','Three.js','Web Workers','Zustand'],
-   kind:{ru:'3D-игра',en:'3D game',tr:'3D oyun'},
-   d:{ru:'3D-шахматы против ИИ на парящей скале: каждые 3 хода игроки выбирают «лаки-блок», который меняет правила (31 эффект). ИИ трёх уровней в Web Worker, анимированные кат-сцены взятий.',
-      en:'3D chess against AI on a floating rock: every 3 moves players pick a lucky block that changes the rules (31 effects). Three AI levels in a Web Worker, animated capture cutscenes.',
-      tr:'Havada süzülen bir kayada yapay zekâya karşı 3D satranç: her 3 hamlede oyuncular kuralları değiştiren bir şans bloğu seçer (31 efekt). Web Worker\'da 3 seviyeli yapay zekâ, animasyonlu ara sahneler.'}},
 ];
 
 const T = {
-  status:{ru:'Беру новые проекты · Анталья',en:'Open for new projects · Antalya',tr:'Yeni projelere açığım · Antalya'},
-  h1:{ru:'Сайты и веб-приложения, которые <em>работают</em>',en:'Websites and web apps that <em>actually work</em>',tr:'Gerçekten <em>çalışan</em> siteler ve web uygulamaları'},
-  lead:{ru:'Делаю сайты для бизнеса, веб-приложения с AI и сложные интерактивные инструменты: от лендинга салона до аналитики рынков и 3D-игры. Все проекты ниже живые, их можно открыть и потыкать.',
-        en:'I build business websites, AI-powered web apps and complex interactive tools, from a salon landing page to market analytics and a 3D game. Every project below is live: open it and try it.',
-        tr:'İşletme siteleri, yapay zekâlı web uygulamaları ve karmaşık etkileşimli araçlar yapıyorum: bir salonun sitesinden piyasa analitiğine ve 3D oyuna kadar. Aşağıdaki tüm projeler canlı, açıp deneyebilirsiniz.'},
+  logo:{ru:'Примеры работ',en:'Selected work',tr:'Örnek çalışmalar'},
+  h1:{ru:'Примеры <em>работ</em>',en:'Selected <em>work</em>',tr:'Örnek <em>çalışmalar</em>'},
+  lead:{ru:'Сайты для бизнеса и веб-приложения. Все проекты живые: их можно открыть и посмотреть.',en:'Business websites and web apps. Every project is live: open it and have a look.',tr:'İşletme siteleri ve web uygulamaları. Tüm projeler canlı: açıp inceleyebilirsiniz.'},
   s1:{ru:'живых проектов',en:'live projects',tr:'canlı proje'},
   s2:{ru:'сайта для бизнесов Антальи',en:'sites for Antalya businesses',tr:'Antalya işletmeleri için site'},
   s3:{ru:'адаптив под телефон',en:'mobile-friendly',tr:'mobil uyumlu'},
   fAll:{ru:'Все',en:'All',tr:'Tümü'},
   fBiz:{ru:'Сайты для бизнеса',en:'Business sites',tr:'İşletme siteleri'},
   fApp:{ru:'Веб-приложения',en:'Web apps',tr:'Web uygulamaları'},
-  fFun:{ru:'3D и игры',en:'3D & games',tr:'3D ve oyunlar'},
   open:{ru:'Открыть проект',en:'Open project',tr:'Projeyi aç'},
-  svcH:{ru:'Что могу сделать для вас',en:'What I can build for you',tr:'Sizin için neler yapabilirim'},
-  v1h:{ru:'Сайт для бизнеса',en:'Business website',tr:'İşletme sitesi'},
-  v1p:{ru:'Лендинг или многостраничник: услуги и цены, галерея работ, отзывы Google, запись через WhatsApp/Instagram, карта, несколько языков.',
-       en:'Landing page or multi-page site: services and prices, work gallery, Google reviews, booking via WhatsApp/Instagram, map, multiple languages.',
-       tr:'Tek sayfa ya da çok sayfalı site: hizmetler ve fiyatlar, galeri, Google yorumları, WhatsApp/Instagram ile randevu, harita, birden fazla dil.'},
-  v2h:{ru:'Веб-приложение',en:'Web app',tr:'Web uygulaması'},
-  v2p:{ru:'Личный кабинет, дашборд, калькулятор, внутренний инструмент для команды. С AI, если он реально нужен.',
-       en:'Client portal, dashboard, calculator or an internal team tool. With AI where it genuinely helps.',
-       tr:'Müşteri paneli, gösterge paneli, hesaplayıcı ya da ekip için iç araç. Gerçekten işe yarıyorsa yapay zekâ ile.'},
-  v3h:{ru:'Запуск и поддержка',en:'Launch & support',tr:'Yayın ve destek'},
-  v3p:{ru:'Домен, хостинг, аналитика посещений, SEO-основа, правки после запуска.',
-       en:'Domain, hosting, visitor analytics, SEO basics and edits after launch.',
-       tr:'Alan adı, barındırma, ziyaretçi analitiği, temel SEO ve yayından sonra düzenlemeler.'},
-  ctaH:{ru:'Обсудим ваш проект?',en:'Let\'s talk about your project',tr:'Projenizi konuşalım mı?'},
-  ctaP:{ru:'Расскажите, чем занимается ваш бизнес, а я покажу, как может выглядеть сайт.',
-        en:'Tell me what your business does and I\'ll show you what your site could look like.',
-        tr:'İşletmenizin ne yaptığını anlatın, sitenizin nasıl görünebileceğini göstereyim.'},
 };
 
 let lang = 'ru';
@@ -225,21 +162,12 @@ try { lang = localStorage.getItem('pf-lang') || (navigator.language||'ru').slice
 if (!['ru','en','tr'].includes(lang)) lang = 'en';
 
 const grid = document.getElementById('work');
-function boardHTML(){
-  let s='';
-  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
-    let cls=(r+c)%2?'d':'';
-    if(r===3&&c===4)cls='q'; if(r===5&&c===2)cls='c';
-    s+=`<i class="${cls}"></i>`;
-  }
-  return `<div class="ph chessbg"><div class="board">${s}</div></div>`;
-}
 function render(){
   grid.innerHTML = P.map(p=>`
     <article class="card" data-cat="${p.cat}">
       <div class="shot">
         <div class="chrome"><i></i><i></i><i></i><small>${p.host}</small></div>
-        ${p.ph ? boardHTML() : `<iframe class="frame" loading="lazy" tabindex="-1" title="${p.name}" data-src="${p.url}"></iframe>`}
+        <iframe class="frame" loading="lazy" tabindex="-1" title="${p.name}" data-src="${p.url}"></iframe>
         <a class="cover" href="${p.url}" target="_blank" rel="noopener" aria-label="${p.name}"></a>
       </div>
       <div class="body">
@@ -265,7 +193,7 @@ function lazy(){
 }
 function setLang(l){
   lang=l; try{localStorage.setItem('pf-lang',l)}catch(e){}
-  document.documentElement.lang=l;
+  document.documentElement.lang=l; document.title=T.logo[l];
   document.querySelectorAll('[data-t]').forEach(el=>{const v=T[el.dataset.t]; if(v) el.innerHTML=v[l];});
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
   P.find(p=>p.id==='cam').name = l==='ru' ? 'Камера-переводчик' : (l==='tr' ? 'Kamera Çevirmen' : 'Camera Translator');
