@@ -8,4 +8,3 @@ https://primery-rabot.vercel.app/
 Веб-приложения
 - Math Models Lab: https://krutoipacan378-cell.github.io/math-models-lab/
 - Calculus: https://primery-rabot.vercel.app/calculus/
-- Jarvis: https://jarvis-app-lemon.vercel.app/
