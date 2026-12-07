@@ -9,4 +9,3 @@ https://krutoipacan378-cell.github.io/portfolio/
 - Math Models Lab: https://krutoipacan378-cell.github.io/math-models-lab/
 - Calculus: https://krutoipacan378-cell.github.io/portfolio/calculus/
 - Jarvis: https://jarvis-app-lemon.vercel.app/
-- Камера-переводчик: https://kamera-perevodchik.vercel.app/

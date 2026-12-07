@@ -87,7 +87,7 @@ footer{padding:28px 0 48px;color:var(--mute);font-size:13px;font-family:JetBrain
     <h1 data-t="h1">Примеры <em>работ</em></h1>
     <p class="lead" data-t="lead">Сайты для бизнеса и веб-приложения. Все проекты живые: их можно открыть и посмотреть.</p>
     <div class="stats">
-      <div class="stat"><b>6</b><span data-t="s1">живых проектов</span></div>
+      <div class="stat"><b>5</b><span data-t="s1">живых проектов</span></div>
       <div class="stat"><b>2</b><span data-t="s2">сайта для бизнесов Антальи</span></div>
       <div class="stat"><b>100%</b><span data-t="s3">адаптив под телефон</span></div>
     </div>
@@ -136,12 +136,6 @@ const P = [
    d:{ru:'Персональный AI-планер в виде дашборда: задачи, привычки, распорядок, финансы, заметки и встроенный AI-ассистент на Llama 3.3 70B.',
       en:'Personal AI planner dashboard: tasks, habits, routines, finances, notes and a built-in AI assistant powered by Llama 3.3 70B.',
       tr:'Kişisel yapay zekâ planlayıcı paneli: görevler, alışkanlıklar, rutinler, finans, notlar ve Llama 3.3 70B tabanlı asistan.'}},
-  {id:'cam', cat:'app', url:'https://kamera-perevodchik.vercel.app/', host:'kamera-perevodchik.vercel.app',
-   name:'Камера-переводчик', stack:['React','Tesseract.js (OCR)','Web Speech API'],
-   kind:{ru:'Инструмент',en:'Tool',tr:'Araç'},
-   d:{ru:'Наводишь камеру телефона на вывеску или меню: текст распознаётся прямо в браузере, переводится с турецкого или английского и озвучивается. Есть голосовые команды.',
-      en:'Point your phone camera at a sign or menu: text is recognised right in the browser, translated from Turkish or English and read aloud. Voice commands included.',
-      tr:'Telefon kamerasını bir tabelaya ya da menüye tutun: metin tarayıcıda tanınır, Türkçe veya İngilizceden çevrilir ve sesli okunur. Sesli komutlar da var.'}},
 ];
 
 const T = {
@@ -196,7 +190,6 @@ function setLang(l){
   document.documentElement.lang=l; document.title=T.logo[l];
   document.querySelectorAll('[data-t]').forEach(el=>{const v=T[el.dataset.t]; if(v) el.innerHTML=v[l];});
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
-  P.find(p=>p.id==='cam').name = l==='ru' ? 'Камера-переводчик' : (l==='tr' ? 'Kamera Çevirmen' : 'Camera Translator');
   render();
 }
 let filter='all';
