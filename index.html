@@ -152,7 +152,7 @@ const T = {
 };
 
 let lang = 'ru';
-try { lang = localStorage.getItem('pf-lang') || (navigator.language||'ru').slice(0,2); } catch(e) {}
+try { lang = localStorage.getItem('pf-lang') || 'ru'; } catch(e) {}
 if (!['ru','en','tr'].includes(lang)) lang = 'en';
 
 const grid = document.getElementById('work');

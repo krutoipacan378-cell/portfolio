@@ -1,5 +1,5 @@
 ПРИМЕРЫ РАБОТ (одна ссылка для клиента)
-https://krutoipacan378-cell.github.io/portfolio/
+https://primery-rabot.vercel.app/
 
 Сайты для бизнеса
 - Crown Beauty Salon: https://crown-beauty.vercel.app/
@@ -7,5 +7,5 @@ https://krutoipacan378-cell.github.io/portfolio/
 
 Веб-приложения
 - Math Models Lab: https://krutoipacan378-cell.github.io/math-models-lab/
-- Calculus: https://krutoipacan378-cell.github.io/portfolio/calculus/
+- Calculus: https://primery-rabot.vercel.app/calculus/
 - Jarvis: https://jarvis-app-lemon.vercel.app/
